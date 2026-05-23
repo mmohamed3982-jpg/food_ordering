@@ -1,0 +1,366 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "FoodHub"
+msgstr "فود هاب"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Cart"
+msgstr "السلة"
+
+msgid "My Orders"
+msgstr "طلباتي"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Register"
+msgstr "إنشاء حساب"
+
+msgid "Online Food Ordering Prototype"
+msgstr "نموذج طلب طعام عبر الإنترنت"
+
+msgid "Delicious Food, Delivered Fast"
+msgstr "طعام لذيذ، توصيل سريع"
+
+msgid "Browse our menu and order your favorites in minutes."
+msgstr "تصفح قائمتنا واطلب مفضلاتك في دقائق."
+
+msgid "Add to Cart"
+msgstr "أضف إلى السلة"
+
+msgid "Login to Order"
+msgstr "سجل الدخول للطلب"
+
+msgid "No items in this category yet."
+msgstr "لا توجد عناصر في هذه الفئة بعد."
+
+msgid "Menu is being prepared. Check back soon!"
+msgstr "القائمة قيد الإعداد. عد قريباً!"
+
+msgid "Your Cart"
+msgstr "سلتك"
+
+msgid "Item"
+msgstr "الصنف"
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Qty"
+msgstr "الكمية"
+
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+msgid "Update"
+msgstr "تحديث"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Proceed to Checkout"
+msgstr "إتمام الطلب"
+
+msgid "Your cart is empty."
+msgstr "سلتك فارغة."
+
+msgid "Browse Menu"
+msgstr "تصفح القائمة"
+
+msgid "Checkout"
+msgstr "الدفع"
+
+msgid "Order Summary"
+msgstr "ملخص الطلب"
+
+msgid "Delivery Address"
+msgstr "عنوان التوصيل"
+
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+msgid "Order Notes"
+msgstr "ملاحظات الطلب"
+
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+msgid "Online payment is simulated — your order will be marked as paid instantly."
+msgstr "الدفع الإلكتروني محاكى — سيتم تعليم طلبك كمدفوع فوراً."
+
+msgid "Place Order"
+msgstr "تأكيد الطلب"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Payment"
+msgstr "الدفع"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Track"
+msgstr "تتبع"
+
+msgid "You haven't placed any orders yet."
+msgstr "لم تقم بأي طلبات بعد."
+
+msgid "Order Now"
+msgstr "اطلب الآن"
+
+msgid "Order"
+msgstr "طلب"
+
+msgid "Placed on"
+msgstr "تاريخ الطلب"
+
+msgid "Order Tracking"
+msgstr "تتبع الطلب"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "Preparing"
+msgstr "قيد التحضير"
+
+msgid "Out for Delivery"
+msgstr "في الطريق"
+
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+msgid "This order has been cancelled."
+msgstr "تم إلغاء هذا الطلب."
+
+msgid "Items"
+msgstr "الأصناف"
+
+msgid "Back to Orders"
+msgstr "العودة للطلبات"
+
+msgid "Admin Dashboard"
+msgstr "لوحة تحكم المسؤول"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Products"
+msgstr "المنتجات"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Total Orders"
+msgstr "إجمالي الطلبات"
+
+msgid "Pending Orders"
+msgstr "الطلبات المعلقة"
+
+msgid "Revenue"
+msgstr "الإيرادات"
+
+msgid "Recent Orders"
+msgstr "أحدث الطلبات"
+
+msgid "Customer"
+msgstr "العميل"
+
+msgid "No orders yet."
+msgstr "لا توجد طلبات بعد."
+
+msgid "View All Orders"
+msgstr "عرض كل الطلبات"
+
+msgid "Manage Products"
+msgstr "إدارة المنتجات"
+
+msgid "Add Product"
+msgstr "إضافة منتج"
+
+msgid "Image"
+msgstr "الصورة"
+
+msgid "Name (EN)"
+msgstr "الاسم (إنجليزي)"
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "Available"
+msgstr "متوفر"
+
+msgid "Actions"
+msgstr "إجراءات"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete this product?"
+msgstr "حذف هذا المنتج؟"
+
+msgid "No products yet."
+msgstr "لا توجد منتجات بعد."
+
+msgid "Manage Orders"
+msgstr "إدارة الطلبات"
+
+msgid "All Statuses"
+msgstr "كل الحالات"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "No orders found."
+msgstr "لم يتم العثور على طلبات."
+
+msgid "Add Product"
+msgstr "إضافة منتج"
+
+msgid "Edit Product"
+msgstr "تعديل المنتج"
+
+msgid "Online Payment"
+msgstr "دفع إلكتروني"
+
+msgid "Cash on Delivery"
+msgstr "الدفع عند الاستلام"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Welcome! Your account has been created."
+msgstr "مرحباً! تم إنشاء حسابك."
+
+msgid "Welcome back!"
+msgstr "مرحباً بعودتك!"
+
+msgid "You have been logged out."
+msgstr "تم تسجيل خروجك."
+
+msgid "Item removed from cart."
+msgstr "تمت إزالة الصنف من السلة."
+
+msgid "Your cart is empty."
+msgstr "سلتك فارغة."
+
+msgid "Product added successfully."
+msgstr "تمت إضافة المنتج بنجاح."
+
+msgid "Product updated successfully."
+msgstr "تم تحديث المنتج بنجاح."
+
+msgid "Product deleted."
+msgstr "تم حذف المنتج."
+
+msgid "Search dishes, ingredients..."
+msgstr "ابحث عن أطباق، مكونات..."
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Categories"
+msgstr "الفئات"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "%(counter)s item found"
+msgid_plural "%(counter)s items found"
+msgstr[0] "تم العثور على %(counter)s صنف"
+msgstr[1] "تم العثور على %(counter)s أصناف"
+
+msgid "No dishes match your search. Try another keyword or category."
+msgstr "لا توجد أطباق تطابق بحثك. جرّب كلمة أو فئة أخرى."
+
+msgid "View Full Menu"
+msgstr "عرض القائمة كاملة"
+
+msgid "Admin"
+msgstr "إدارة"
+
+msgid "Add Category"
+msgstr "إضافة فئة"
+
+msgid "Manage Categories"
+msgstr "إدارة الفئات"
+
+msgid "Slug"
+msgstr "المعرّف"
+
+msgid "Leave blank to auto-generate from English name."
+msgstr "اتركه فارغاً ليُنشأ تلقائياً من الاسم الإنجليزي."
+
+msgid "Category added successfully."
+msgstr "تمت إضافة الفئة بنجاح."
+
+msgid "Category updated successfully."
+msgstr "تم تحديث الفئة بنجاح."
+
+msgid "Cannot delete category with products. Remove or reassign products first."
+msgstr "لا يمكن حذف فئة تحتوي منتجات. أزل المنتجات أو انقلها أولاً."
+
+msgid "Category deleted."
+msgstr "تم حذف الفئة."
+
+msgid "Delete this category?"
+msgstr "حذف هذه الفئة؟"
+
+msgid "No categories yet."
+msgstr "لا توجد فئات بعد."
+
+msgid "Edit Category"
+msgstr "تعديل الفئة"

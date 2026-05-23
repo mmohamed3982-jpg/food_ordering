@@ -1,0 +1,76 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% trans "FoodHub" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% if is_rtl %}rtl{% endif %}">
+  <nav class="navbar">
+    <div class="container">
+      {% if user.is_staff %}
+      <a href="{% url 'food_ordering:admin_dashboard' %}" class="brand">🍽️ {% trans "FoodHub" %} {% trans "Admin" %}</a>
+      {% else %}
+      <a href="{% url 'food_ordering:home' %}" class="brand">🍽️ {% trans "FoodHub" %}</a>
+      {% endif %}
+      <div class="nav-links">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}
+            <a href="{% url 'food_ordering:admin_dashboard' %}">{% trans "Dashboard" %}</a>
+            <a href="{% url 'food_ordering:admin_categories' %}">{% trans "Categories" %}</a>
+            <a href="{% url 'food_ordering:admin_products' %}">{% trans "Products" %}</a>
+            <a href="{% url 'food_ordering:admin_orders' %}">{% trans "Orders" %}</a>
+          {% else %}
+            <a href="{% url 'food_ordering:home' %}">{% trans "Menu" %}</a>
+            <a href="{% url 'food_ordering:cart' %}">
+              {% trans "Cart" %}
+              {% if cart_item_count %}<span class="badge-cart">{{ cart_item_count }}</span>{% endif %}
+            </a>
+            <a href="{% url 'food_ordering:my_orders' %}">{% trans "My Orders" %}</a>
+          {% endif %}
+          <a href="{% url 'food_ordering:logout' %}">{% trans "Logout" %} ({{ user.username }})</a>
+        {% else %}
+          <a href="{% url 'food_ordering:login' %}">{% trans "Login" %}</a>
+          <a href="{% url 'food_ordering:register' %}">{% trans "Register" %}</a>
+        {% endif %}
+        <div class="lang-switch">
+          <form action="{% url 'food_ordering:set_language' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="language" value="en">
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="lang-btn {% if current_lang == 'en' %}active{% endif %}">EN</button>
+          </form>
+          <form action="{% url 'food_ordering:set_language' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="language" value="ar">
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="lang-btn {% if current_lang == 'ar' %}active{% endif %}">عربي</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  {% if messages %}
+  <div class="container">
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 FoodHub — {% trans "Online Food Ordering Prototype" %}</p>
+    </div>
+  </footer>
+</body>
+</html>

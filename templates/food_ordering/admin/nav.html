@@ -1,0 +1,7 @@
+{% load i18n %}
+<nav class="admin-nav">
+  <a href="{% url 'food_ordering:admin_dashboard' %}" {% if admin_section == 'overview' %}class="active"{% endif %}>{% trans "Overview" %}</a>
+  <a href="{% url 'food_ordering:admin_categories' %}" {% if admin_section == 'categories' %}class="active"{% endif %}>{% trans "Categories" %}</a>
+  <a href="{% url 'food_ordering:admin_products' %}" {% if admin_section == 'products' %}class="active"{% endif %}>{% trans "Products" %}</a>
+  <a href="{% url 'food_ordering:admin_orders' %}" {% if admin_section == 'orders' %}class="active"{% endif %}>{% trans "Orders" %}</a>
+</nav>

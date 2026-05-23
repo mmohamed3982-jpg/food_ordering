@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Manage Categories" %} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:2rem;">
+  <h1 class="section-title">{% trans "Manage Categories" %}</h1>
+  {% include "food_ordering/admin/nav.html" %}
+
+  <a href="{% url 'food_ordering:admin_category_add' %}" class="btn btn-primary" style="margin-bottom:1rem;">{% trans "Add Category" %}</a>
+
+  <div class="page-card">
+    <table>
+      <thead>
+        <tr>
+          <th>{% trans "Name (EN)" %}</th>
+          <th>{% trans "Name (AR)" %}</th>
+          <th>{% trans "Slug" %}</th>
+          <th>{% trans "Products" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for category in categories %}
+        <tr>
+          <td>{{ category.name_en }}</td>
+          <td>{{ category.name_ar }}</td>
+          <td><code>{{ category.slug }}</code></td>
+          <td>{{ category.product_count }}</td>
+          <td>
+            <a href="{% url 'food_ordering:admin_category_edit' category.pk %}" class="btn btn-sm btn-outline">{% trans "Edit" %}</a>
+            <form action="{% url 'food_ordering:admin_category_delete' category.pk %}" method="post" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-danger"
+                      onclick="return confirm('{% trans "Delete this category?" %}')">{% trans "Delete" %}</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">{% trans "No categories yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

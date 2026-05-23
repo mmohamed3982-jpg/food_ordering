@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Login" %} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-card auth-card">
+    <h2 style="margin-bottom:1.25rem;text-align:center;">{% trans "Login" %}</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}</label>
+        <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}"
+               class="form-control" value="{{ field.value|default:'' }}" required>
+        {% if field.errors %}<small style="color:#dc3545;">{{ field.errors.0 }}</small>{% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary btn-block">{% trans "Login" %}</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem;">
+      {% trans "Don't have an account?" %}
+      <a href="{% url 'food_ordering:register' %}">{% trans "Register" %}</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

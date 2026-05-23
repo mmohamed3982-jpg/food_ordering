@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:2rem;">
+  <h1 class="section-title">{{ title }}</h1>
+  {% include "food_ordering/admin/nav.html" %}
+
+  <div class="page-card" style="max-width:600px;">
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<small style="color:#dc3545;">{{ field.errors.0 }}</small>{% endif %}
+      </div>
+      {% endfor %}
+      <div style="display:flex;gap:.5rem;margin-top:1rem;">
+        <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
+        <a href="{% url 'food_ordering:admin_products' %}" class="btn btn-outline">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

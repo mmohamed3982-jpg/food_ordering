@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Order" %} #{{ order.id }} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:2rem;">
+  <h1 class="section-title">{% trans "Order" %} #{{ order.id }}</h1>
+
+  <div class="page-card">
+    <p><strong>{% trans "Placed on" %}:</strong> {{ order.created_at|date:"M d, Y H:i" }}</p>
+    <p><strong>{% trans "Status" %}:</strong>
+      <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+    </p>
+    <p><strong>{% trans "Payment" %}:</strong> {{ order.get_payment_method_display }}
+      ({{ order.get_payment_status_display }})</p>
+    <p><strong>{% trans "Delivery Address" %}:</strong> {{ order.delivery_address }}</p>
+    <p><strong>{% trans "Phone" %}:</strong> {{ order.phone }}</p>
+
+    <h3 style="margin:1.5rem 0 .75rem;">{% trans "Order Tracking" %}</h3>
+    {% if order.status != 'cancelled' %}
+    <div class="status-timeline">
+      <div class="status-step {% if order.status == 'pending' %}active{% elif order.status != 'pending' %}done{% endif %}">{% trans "Pending" %}</div>
+      <div class="status-step {% if order.status == 'confirmed' %}active{% elif order.status == 'preparing' or order.status == 'out_for_delivery' or order.status == 'delivered' %}done{% endif %}">{% trans "Confirmed" %}</div>
+      <div class="status-step {% if order.status == 'preparing' %}active{% elif order.status == 'out_for_delivery' or order.status == 'delivered' %}done{% endif %}">{% trans "Preparing" %}</div>
+      <div class="status-step {% if order.status == 'out_for_delivery' %}active{% elif order.status == 'delivered' %}done{% endif %}">{% trans "Out for Delivery" %}</div>
+      <div class="status-step {% if order.status == 'delivered' %}active done{% endif %}">{% trans "Delivered" %}</div>
+    </div>
+    {% else %}
+    <p style="color:#721c24;font-weight:600;">{% trans "This order has been cancelled." %}</p>
+    {% endif %}
+
+    <h3 style="margin:1.5rem 0 .75rem;">{% trans "Items" %}</h3>
+    <table>
+      <thead>
+        <tr><th>{% trans "Item" %}</th><th>{% trans "Qty" %}</th><th>{% trans "Price" %}</th><th>{% trans "Subtotal" %}</th></tr>
+      </thead>
+      <tbody>
+        {% for item in order.items.all %}
+        <tr>
+          <td>{{ item.product_name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>${{ item.unit_price }}</td>
+          <td>${{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="total-label" style="margin-top:1rem;">{% trans "Total" %}: ${{ order.total }}</p>
+  </div>
+  <a href="{% url 'food_ordering:my_orders' %}" class="btn btn-outline">{% trans "Back to Orders" %}</a>
+</div>
+{% endblock %}

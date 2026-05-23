@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My Orders" %} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:2rem;">
+  <h1 class="section-title">{% trans "My Orders" %}</h1>
+  {% if orders %}
+  <div class="page-card">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>{% trans "Date" %}</th>
+          <th>{% trans "Total" %}</th>
+          <th>{% trans "Payment" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
+          <td>${{ order.total }}</td>
+          <td>{{ order.get_payment_method_display }}</td>
+          <td><span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td><a href="{% url 'food_ordering:order_detail' order.pk %}" class="btn btn-sm btn-outline">{% trans "Track" %}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="page-card empty-state">
+    <div class="icon">📦</div>
+    <p>{% trans "You haven't placed any orders yet." %}</p>
+    <a href="{% url 'food_ordering:home' %}" class="btn btn-primary" style="margin-top:1rem;">{% trans "Order Now" %}</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

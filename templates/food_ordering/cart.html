@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Cart" %} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:2rem;">
+  <h1 class="section-title">{% trans "Your Cart" %}</h1>
+
+  {% if items %}
+  <div class="page-card">
+    <table>
+      <thead>
+        <tr>
+          <th>{% trans "Item" %}</th>
+          <th>{% trans "Price" %}</th>
+          <th>{% trans "Qty" %}</th>
+          <th>{% trans "Subtotal" %}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:.75rem;">
+              <img src="{{ item.product.image_url }}" alt="" class="cart-img">
+              <span>{{ item.name }}</span>
+            </div>
+          </td>
+          <td>${{ item.product.price }}</td>
+          <td>
+            <form action="{% url 'food_ordering:update_cart' item.product.id %}" method="post" style="display:inline-flex;gap:.25rem;">
+              {% csrf_token %}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="20" class="qty-input">
+              <button type="submit" class="btn btn-sm btn-outline">{% trans "Update" %}</button>
+            </form>
+          </td>
+          <td>${{ item.subtotal }}</td>
+          <td>
+            <form action="{% url 'food_ordering:remove_from_cart' item.product.id %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-danger">{% trans "Remove" %}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="cart-summary">
+      <span class="total-label">{% trans "Total" %}: ${{ total }}</span>
+      <a href="{% url 'food_ordering:checkout' %}" class="btn btn-primary">{% trans "Proceed to Checkout" %}</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="page-card empty-state">
+    <div class="icon">🛒</div>
+    <p>{% trans "Your cart is empty." %}</p>
+    <a href="{% url 'food_ordering:home' %}" class="btn btn-primary" style="margin-top:1rem;">{% trans "Browse Menu" %}</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

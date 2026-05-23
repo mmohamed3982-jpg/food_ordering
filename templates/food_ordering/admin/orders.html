@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Manage Orders" %} — FoodHub{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:2rem;">
+  <h1 class="section-title">{% trans "Manage Orders" %}</h1>
+  {% include "food_ordering/admin/nav.html" %}
+
+  <form method="get" style="margin-bottom:1rem;display:flex;gap:.5rem;align-items:center;">
+    <select name="status" class="form-control" style="width:auto;">
+      <option value="">{% trans "All Statuses" %}</option>
+      {% for value, label in status_choices %}
+      <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-outline">{% trans "Filter" %}</button>
+  </form>
+
+  <div class="page-card">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>{% trans "Customer" %}</th><th>{% trans "Items" %}</th>
+          <th>{% trans "Total" %}</th><th>{% trans "Payment" %}</th><th>{% trans "Status" %}</th><th>{% trans "Update" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.user.username }}</td>
+          <td>
+            {% for item in order.items.all %}{{ item.product_name }} ({{ item.quantity }})<br>{% endfor %}
+          </td>
+          <td>${{ order.total }}</td>
+          <td>{{ order.get_payment_method_display }}</td>
+          <td><span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td>
+            <form action="{% url 'food_ordering:admin_order_status' order.pk %}" method="post" style="display:flex;gap:.25rem;">
+              {% csrf_token %}
+              <select name="status" class="form-control" style="width:auto;padding:.35rem;">
+                {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-sm btn-success">{% trans "Save" %}</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">{% trans "No orders found." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Menu" %} — FoodHub{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>{% trans "Delicious Food, Delivered Fast" %}</h1>
+    <p>{% trans "Browse our menu and order your favorites in minutes." %}</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="menu-toolbar page-card">
+    <form class="menu-search" method="get" action="{% url 'food_ordering:home' %}">
+      {% if category_slug %}
+      <input type="hidden" name="category" value="{{ category_slug }}">
+      {% endif %}
+      <input type="search" name="q" value="{{ search_q }}" class="form-control"
+             placeholder="{% trans 'Search dishes, ingredients...' %}">
+      <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+      {% if search_q or category_slug %}
+      <a href="{% url 'food_ordering:home' %}" class="btn btn-outline">{% trans "Clear" %}</a>
+      {% endif %}
+    </form>
+
+    <div class="category-filters">
+      <p class="filter-label">{% trans "Categories" %}</p>
+      <div class="category-pills" role="tablist">
+        <a href="{% url 'food_ordering:home' %}{% if search_q %}?q={{ search_q|urlencode }}{% endif %}"
+           class="category-pill {% if not category_slug %}active{% endif %}" role="tab">
+          {% trans "All" %}
+        </a>
+        {% for cat in all_categories %}
+        <a href="{% url 'food_ordering:home' %}?category={{ cat.slug }}{% if search_q %}&amp;q={{ search_q|urlencode }}{% endif %}"
+           class="category-pill {% if category_slug == cat.slug %}active{% endif %}" role="tab">
+          {% if current_lang == 'ar' %}{{ cat.name_ar }}{% else %}{{ cat.name_en }}{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if search_q or category_slug %}
+    <p class="menu-results-meta">
+      {% blocktrans count counter=result_count %}
+      {{ counter }} item found
+      {% plural %}
+      {{ counter }} items found
+      {% endblocktrans %}
+      {% if search_q %} — {% trans "Search" %}: “{{ search_q }}”{% endif %}
+    </p>
+    {% endif %}
+  </div>
+
+  {% if menu_sections %}
+  {% for section in menu_sections %}
+  {% with category=section.category %}
+  <h2 class="section-title" id="cat-{{ category.slug }}">
+    {% if current_lang == 'ar' %}{{ category.name_ar }}{% else %}{{ category.name_en }}{% endif %}
+  </h2>
+  <div class="menu-grid">
+    {% for product in section.products %}
+    <article class="product-card">
+      <img src="{{ product.image_url }}" alt="{{ product.get_name }}" loading="lazy">
+      <div class="product-body">
+        <span class="product-category-tag">
+          {% if current_lang == 'ar' %}{{ category.name_ar }}{% else %}{{ category.name_en }}{% endif %}
+        </span>
+        <h3>{% if current_lang == 'ar' %}{{ product.name_ar }}{% else %}{{ product.name_en }}{% endif %}</h3>
+        <p class="desc">{% if current_lang == 'ar' %}{{ product.description_ar }}{% else %}{{ product.description_en }}{% endif %}</p>
+        <div class="price">${{ product.price }}</div>
+        {% if user.is_authenticated %}
+        <form action="{% url 'food_ordering:add_to_cart' product.id %}" method="post">
+          {% csrf_token %}
+          <div style="display:flex;gap:.5rem;align-items:center;">
+            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+            <button type="submit" class="btn btn-primary btn-block">{% trans "Add to Cart" %}</button>
+          </div>
+        </form>
+        {% else %}
+        <a href="{% url 'food_ordering:login' %}?next={% url 'food_ordering:home' %}" class="btn btn-outline btn-block">{% trans "Login to Order" %}</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endwith %}
+  {% endfor %}
+  {% elif search_q or category_slug %}
+  <div class="page-card empty-state">
+    <div class="icon">🔍</div>
+    <p>{% trans "No dishes match your search. Try another keyword or category." %}</p>
+    <a href="{% url 'food_ordering:home' %}" class="btn btn-primary" style="margin-top:1rem;">{% trans "View Full Menu" %}</a>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🍽️</div>
+    <p>{% trans "Menu is being prepared. Check back soon!" %}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
