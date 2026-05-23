@@ -40,11 +40,26 @@ Open **http://127.0.0.1:8000/** in your browser.
 
 ```
 food/
-├── food/                 # Django project settings
-├── food_ordering/        # Main app (models, views, cart)
-├── templates/            # HTML templates
-├── static/css/           # Stylesheet
-├── locale/               # Translation files (en, ar)
+├── food/                      # Django project settings
+├── food_ordering/
+│   ├── models.py              # Shared database models
+│   ├── cart.py                # Session cart helpers
+│   ├── utils.py               # Shared helpers
+│   ├── urls.py                # Root URL router
+│   ├── user/                  # Customer-facing app
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── forms.py
+│   └── admin/                 # Staff dashboard app
+│       ├── views.py
+│       ├── urls.py
+│       └── forms.py
+├── templates/food_ordering/
+│   ├── user/                  # Menu, cart, orders, auth
+│   ├── admin/                 # Dashboard, products, categories
+│   └── includes/              # Shared partials
+├── static/css/
+├── locale/
 └── manage.py
 ```
 

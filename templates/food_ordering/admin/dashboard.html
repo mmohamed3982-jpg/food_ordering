@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "food_ordering/admin/base.html" %}
 {% load i18n %}
 
 {% block title %}{% trans "Admin Dashboard" %} — FoodHub{% endblock %}
@@ -6,14 +6,13 @@
 {% block content %}
 <div class="container" style="margin-top:2rem;">
   <h1 class="section-title">{% trans "Admin Dashboard" %}</h1>
-  {% include "food_ordering/admin/nav.html" %}
 
   <div class="stats-grid">
     <div class="stat-card"><div class="num">{{ stats.categories_count }}</div><div class="lbl">{% trans "Categories" %}</div></div>
     <div class="stat-card"><div class="num">{{ stats.products_count }}</div><div class="lbl">{% trans "Products" %}</div></div>
     <div class="stat-card"><div class="num">{{ stats.total_orders }}</div><div class="lbl">{% trans "Total Orders" %}</div></div>
     <div class="stat-card"><div class="num">{{ stats.pending_orders }}</div><div class="lbl">{% trans "Pending Orders" %}</div></div>
-    <div class="stat-card"><div class="num">${{ stats.total_revenue }}</div><div class="lbl">{% trans "Revenue" %}</div></div>
+    <div class="stat-card"><div class="num">${{ stats.total_revenue|floatformat:2 }}</div><div class="lbl">{% trans "Revenue" %}</div></div>
   </div>
 
   <a href="{% url 'food_ordering:admin_category_add' %}" class="btn btn-primary" style="margin-bottom:1rem;">{% trans "Add Category" %}</a>
@@ -32,7 +31,7 @@
         <tr>
           <td>{{ order.id }}</td>
           <td>{{ order.user.username }}</td>
-          <td>${{ order.total }}</td>
+          <td>${{ order.total|floatformat:2 }}</td>
           <td><span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span></td>
           <td>{{ order.created_at|date:"M d, H:i" }}</td>
         </tr>

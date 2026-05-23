@@ -25,7 +25,7 @@ SAMPLE_PRODUCTS = [
                 'description_en': 'Crispy chicken fillet with mayo and pickles.',
                 'description_ar': 'فيليه دجاج مقرمش مع مايونيز ومخلل.',
                 'price': Decimal('10.99'),
-                'image_url': 'https://images.unsplash.com/photo-1606755962773-d324e166a853?w=400&h=300&fit=crop',
+                'image_url': 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&h=300&fit=crop',
             },
         ],
     },
@@ -59,7 +59,7 @@ SAMPLE_PRODUCTS = [
                 'description_en': 'Freshly squeezed orange juice.',
                 'description_ar': 'عصير برتقال طازج معصور.',
                 'price': Decimal('4.99'),
-                'image_url': 'https://images.unsplash.com/photo-1621506286667-ef629e8e8f26?w=400&h=300&fit=crop',
+                'image_url': 'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400&h=300&fit=crop',
             },
             {
                 'name_en': 'Iced Coffee',
@@ -67,7 +67,7 @@ SAMPLE_PRODUCTS = [
                 'description_en': 'Cold brew coffee with ice.',
                 'description_ar': 'قهوة باردة مع ثلج.',
                 'price': Decimal('5.49'),
-                'image_url': 'https://images.unsplash.com/photo-1517701551-aa3cf0596e14?w=400&h=300&fit=crop',
+                'image_url': 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&h=300&fit=crop',
             },
         ],
     },
@@ -108,7 +108,7 @@ class Command(BaseCommand):
                 defaults={'name_en': cat_data['name_en'], 'name_ar': cat_data['name_ar']},
             )
             for pdata in group['products']:
-                Product.objects.get_or_create(
+                Product.objects.update_or_create(
                     name_en=pdata['name_en'],
                     category=category,
                     defaults={**pdata, 'category': category},

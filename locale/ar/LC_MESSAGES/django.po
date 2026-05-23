@@ -364,3 +364,6 @@ msgstr "لا توجد فئات بعد."
 
 msgid "Edit Category"
 msgstr "تعديل الفئة"
+
+msgid "Admin Panel"
+msgstr "لوحة الإدارة"

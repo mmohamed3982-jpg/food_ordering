@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="lang-switch">
+  <form action="{% url 'food_ordering:set_language' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <input type="hidden" name="language" value="en">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" class="lang-btn {% if current_lang == 'en' %}active{% endif %}">EN</button>
+  </form>
+  <form action="{% url 'food_ordering:set_language' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <input type="hidden" name="language" value="ar">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" class="lang-btn {% if current_lang == 'ar' %}active{% endif %}">عربي</button>
+  </form>
+</div>

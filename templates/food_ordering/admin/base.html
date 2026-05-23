@@ -1,0 +1,39 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% trans "FoodHub" %} {% trans "Admin" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% if is_rtl %}rtl{% endif %}">
+  <nav class="navbar">
+    <div class="container">
+      <a href="{% url 'food_ordering:admin_dashboard' %}" class="brand">🍽️ {% trans "FoodHub" %} {% trans "Admin" %}</a>
+      <div class="nav-links">
+        {% if user.is_authenticated %}
+          <a href="{% url 'food_ordering:admin_dashboard' %}">{% trans "Dashboard" %}</a>
+          <a href="{% url 'food_ordering:admin_categories' %}">{% trans "Categories" %}</a>
+          <a href="{% url 'food_ordering:admin_products' %}">{% trans "Products" %}</a>
+          <a href="{% url 'food_ordering:admin_orders' %}">{% trans "Orders" %}</a>
+          <a href="{% url 'food_ordering:logout' %}">{% trans "Logout" %} ({{ user.username }})</a>
+        {% else %}
+          <a href="{% url 'food_ordering:login' %}">{% trans "Login" %}</a>
+        {% endif %}
+        {% include "food_ordering/includes/lang_switch.html" %}
+      </div>
+    </div>
+  </nav>
+
+  {% include "food_ordering/includes/messages.html" %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 FoodHub — {% trans "Admin Panel" %}</p>
+    </div>
+  </footer>
+</body>
+</html>
